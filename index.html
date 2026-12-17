@@ -1,201 +1,1871 @@
 <!doctype html>
-<html lang="id">
+<html
+  lang="id"
+  data-theme="dark"
+>
   <head>
     <meta charset="UTF-8" />
-    <title>Portfolio - Muhammad Miftahul Khair</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Muhammad Miftahul Khair — Web Developer | Portfolio & CV</title>
+    <meta
+      name="description"
+      content="Portfolio dan CV online Muhammad Miftahul Khair, mahasiswa S1 Ilmu Komputer Universitas Yatsi Madani dan Web Developer. Membangun website katalog UMKM, aplikasi Laravel, dan CodeIgniter 4."
+    />
+    <meta
+      name="keywords"
+      content="Muhammad Miftahul Khair, Web Developer, Portfolio, CV Online, Laravel, CodeIgniter 4, Website UMKM, Ilmu Komputer"
+    />
+    <meta
+      name="author"
+      content="Muhammad Miftahul Khair"
+    />
+    <meta
+      name="theme-color"
+      content="#05060a"
+    />
 
-    <!-- ICON (WA, IG, YT) -->
-    <script
-      src="https://kit.fontawesome.com/yourcode.js"
-      crossorigin="anonymous"
-    ></script>
+    <!-- Open Graph / Twitter -->
+    <meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      property="og:locale"
+      content="id_ID"
+    />
+    <meta
+      property="og:title"
+      content="Muhammad Miftahul Khair — Web Developer"
+    />
+    <meta
+      property="og:description"
+      content="Portfolio & CV online: website katalog UMKM, aplikasi Laravel, dan CodeIgniter 4."
+    />
+    <meta
+      property="og:image"
+      content="assets/images/profile.jpg"
+    />
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+    <meta
+      name="twitter:title"
+      content="Muhammad Miftahul Khair — Web Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Portfolio & CV online: website katalog UMKM, aplikasi Laravel, dan CodeIgniter 4."
+    />
 
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial;
-      }
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e11d48'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='bold' fill='%23fff' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="css/style.css"
+    />
 
-      body {
-        background: #f4f4f4;
-      }
+    <!-- Tema disiapkan sebelum render supaya tidak berkedip -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+        } catch (e) {}
+      })();
+    </script>
 
-      /* NAVBAR */
-      nav {
-        background: #2c3e50;
-        padding: 15px;
-        position: sticky;
-        top: 0;
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Muhammad Miftahul Khair",
+        "jobTitle": "Web Developer",
+        "email": "mailto:miftahulkhair2677@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Tangerang", "addressCountry": "ID" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universitas Yatsi Madani" },
+        "knowsAbout": ["HTML", "CSS", "JavaScript", "PHP", "Laravel", "CodeIgniter 4", "MySQL", "Bootstrap", "UI/UX Design"],
+        "sameAs": ["https://instagram.com/zherof26", "https://youtube.com/@MiftahulKhair-l1x"]
       }
-
-      nav ul {
-        display: flex;
-        justify-content: center;
-        list-style: none;
-      }
-
-      nav ul li {
-        margin: 0 20px;
-      }
-
-      nav ul li a {
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-      }
-
-      /* HEADER */
-      header {
-        text-align: center;
-        padding: 50px;
-        color: white;
-        background: linear-gradient(to right, #53bc1a, #a5be93);
-      }
-
-      header img {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        border: 5px solid white;
-      }
-
-      /* CARD */
-      .card {
-        background: white;
-        margin: 20px auto;
-        padding: 20px;
-        border-radius: 10px;
-        width: 80%;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      }
-
-      /* BUTTON SOSIAL */
-      .sosial {
-        display: flex;
-        gap: 15px;
-        margin-top: 15px;
-      }
-
-      .sosial a {
-        text-decoration: none;
-        color: white;
-        padding: 12px 20px;
-        border-radius: 30px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        transition: 0.3s;
-      }
-
-      /* WARNA */
-      .wa {
-        background: #25d366;
-      }
-      .ig {
-        background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      }
-      .yt {
-        background: #ff0000;
-      }
-
-      /* HOVER */
-      .sosial a:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
-      }
-
-      footer {
-        text-align: center;
-        padding: 15px;
-        background: #2c3e50;
-        color: white;
-      }
-    </style>
+    </script>
   </head>
-
   <body>
-    <!-- NAVBAR -->
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <!-- ============ LOADING SCREEN ============ -->
+    <div
+      class="loader"
+      id="loader"
+      role="status"
+      aria-live="polite"
+      aria-label="Memuat halaman"
+    >
+      <div class="loader-mark">MK<span>.</span></div>
+      <div class="loader-bar"><span></span></div>
+      <p>Menyiapkan portfolio…</p>
+    </div>
 
-    <!-- HEADER -->
-    <header id="home">
-      <img src="khair.jpg" />
-      <h1>Muhammad Miftahul Khair</h1>
-      <p>Mahasiswa Ilmu Komputer - Semester 6</p>
+    <!-- ============ SCROLL PROGRESS ============ -->
+    <div
+      class="scroll-progress"
+      aria-hidden="true"
+    >
+      <span id="scrollBar"></span>
+    </div>
+
+    <!-- ============ CUSTOM CURSOR ============ -->
+    <div
+      class="cursor"
+      id="cursor"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="cursor-dot"
+      id="cursorDot"
+      aria-hidden="true"
+    ></div>
+
+    <a
+      class="skip-link"
+      href="#main"
+      >Lewati ke konten utama</a
+    >
+
+    <!-- ============ NAVBAR ============ -->
+    <header
+      class="nav"
+      id="nav"
+    >
+      <div class="container nav-inner">
+        <a
+          href="#beranda"
+          class="brand"
+          aria-label="Muhammad Miftahul Khair — Beranda"
+        >
+          <span class="brand-mark">MK</span>
+          <span class="brand-text">Miftahul<em>Khair</em></span>
+        </a>
+
+        <nav
+          class="nav-links"
+          id="navLinks"
+          aria-label="Navigasi utama"
+        >
+          <a
+            href="#beranda"
+            class="nav-link is-active"
+            >Beranda</a
+          >
+          <a
+            href="#tentang"
+            class="nav-link"
+            >Tentang</a
+          >
+          <a
+            href="#pendidikan"
+            class="nav-link"
+            >Pendidikan</a
+          >
+          <a
+            href="#keahlian"
+            class="nav-link"
+            >Keahlian</a
+          >
+          <a
+            href="#proyek"
+            class="nav-link"
+            >Proyek</a
+          >
+          <a
+            href="#pengalaman"
+            class="nav-link"
+            >Pengalaman</a
+          >
+          <a
+            href="#kontak"
+            class="nav-link"
+            >Kontak</a
+          >
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            type="button"
+            aria-label="Ganti tema terang / gelap"
+            title="Ganti tema"
+          >
+            <svg
+              class="ico-sun"
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+              />
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+            </svg>
+            <svg
+              class="ico-moon"
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+          </button>
+          <a
+            class="btn btn-primary btn-sm nav-cta"
+            href="#kontak"
+            >Hubungi Saya</a
+          >
+          <button
+            class="icon-btn burger"
+            id="burger"
+            type="button"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <!-- ABOUT -->
-    <div
-      class="card"
-      id="about"
-    >
-      <h2>👤 Tentang Saya</h2>
-      <p>
-        Saya adalah mahasiswa Fakultas Ilmu Komputer di Yatsi Madani yang saat ini sedang menempuh pendidikan pada semester 6. Selama menjalani perkuliahan, saya memiliki ketertarikan yang besar terhadap dunia teknologi, khususnya di bidang
-        pemrograman dan pengembangan sistem. Ketertarikan ini mendorong saya untuk terus belajar dan mengasah kemampuan, baik melalui materi perkuliahan maupun eksplorasi mandiri di luar kelas. Saya dikenal sebagai pribadi yang memiliki
-        semangat belajar tinggi, disiplin, dan mampu bekerja secara mandiri maupun dalam tim. Dalam proses belajar, saya selalu berusaha memahami konsep secara mendalam serta mengaplikasikannya dalam bentuk proyek nyata, seperti pembuatan
-        aplikasi berbasis web dan sistem informasi. Hal ini saya lakukan sebagai bentuk kesiapan dalam menghadapi dunia kerja di bidang teknologi informasi yang terus berkembang.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2>📍 Informasi</h2>
-      <p>
-        Saya berasal dari Kota Tangerang, sebuah kota yang dikenal dengan perkembangan pesat di bidang industri dan teknologi. Lingkungan tersebut turut membentuk pola pikir saya untuk terus berkembang dan mengikuti kemajuan zaman,
-        khususnya dalam bidang teknologi informasi yang saya tekuni saat ini. Saat ini, saya tinggal di Kampung Margasari. Lingkungan tempat tinggal saya memberikan suasana yang nyaman dan sederhana, serta menjadi tempat yang mendukung saya
-        untuk fokus dalam belajar dan mengembangkan diri. Dari lingkungan ini, saya juga belajar tentang nilai kebersamaan, kerja keras, dan pentingnya menjaga hubungan baik dengan orang lain. Saya merupakan anak ke-2 dari 3 bersaudara.
-        Posisi ini membuat saya belajar untuk menjadi pribadi yang bertanggung jawab, mandiri, serta mampu menjadi penghubung yang baik dalam keluarga.
-      </p>
-    </div>
-
-    <!-- CONTACT -->
-    <div
-      class="card"
-      id="contact"
-    >
-      <h2>📞 Kontak</h2>
-      <p>Email: miftahulkhair2677@gmail.com</p>
-
-      <div class="sosial">
-        <!-- WHATSAPP -->
-        <a
-          href="https://wa.me/08568766753"
-          target="_blank"
-          class="wa"
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section
+        id="beranda"
+        class="hero"
+      >
+        <div
+          class="hero-bg"
+          aria-hidden="true"
         >
-          <i class="fab fa-whatsapp"></i> WhatsApp
-        </a>
+          <div class="grid-lines"></div>
+          <span class="orb orb-red"></span>
+          <span class="orb orb-blue"></span>
+          <canvas
+            id="particles"
+            class="particles"
+          ></canvas>
+        </div>
 
-        <!-- INSTAGRAM -->
-        <a
-          href="https://instagram.com/zherof26"
-          target="_blank"
-          class="ig"
-        >
-          <i class="fab fa-instagram"></i> Instagram
-        </a>
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <span
+              class="badge"
+              data-reveal
+              ><span class="dot"></span>Terbuka untuk peluang &amp; kolaborasi</span
+            >
 
-        <!-- YOUTUBE -->
+            <h1
+              data-reveal
+              style="--d: 80ms"
+            >
+              Halo, saya <br />
+              <span class="gradient-text">Muhammad<br />Miftahul Khair</span>
+            </h1>
+
+            <p
+              class="hero-role"
+              data-reveal
+              style="--d: 160ms"
+            >
+              <span class="role-prefix">Saya</span>
+              <span
+                class="typed"
+                id="typed"
+                aria-live="off"
+              ></span
+              ><span
+                class="caret"
+                aria-hidden="true"
+              ></span>
+            </p>
+
+            <p
+              class="hero-lead"
+              data-reveal
+              style="--d: 240ms"
+            >
+              Web Developer yang fokus membangun <strong>\Berbagai Website &amp; UMKM,katalog produk,sistem informasi sekolah,absensi digital,Portofolio</strong>, aplikasi berbasis <strong>Laravel</strong> dan
+              <strong>CodeIgniter 4</strong>,React Native, serta antarmuka HTML yang cepat, rapi, dan nyaman dipakai. Mahasiswa <strong>S1 Ilmu Komputer</strong> Universitas Yatsi Madani.
+            </p>
+
+            <div
+              class="hero-actions"
+              data-reveal
+              style="--d: 320ms"
+            >
+              <a
+                class="btn btn-primary"
+                href="assets/cv/cv.pdf"
+                download="CV-Muhammad-Miftahul-Khair.pdf"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12M7 11l5 5 5-5M5 21h14" />
+                </svg>
+                Download CV
+              </a>
+              <a
+                class="btn btn-ghost"
+                href="#kontak"
+              >
+                Hubungi Saya
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+
+            <ul
+              class="socials"
+              data-reveal
+              style="--d: 400ms"
+              aria-label="Media sosial"
+            >
+              <li>
+                <a
+                  href="https://instagram.com/zherof26"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @zherof26"
+                  title="Instagram"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="3"
+                      y="3"
+                      width="18"
+                      height="18"
+                      rx="5"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="4"
+                    />
+                    <circle
+                      cx="17.2"
+                      cy="6.8"
+                      r="1"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/628568766753"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  title="WhatsApp"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.49 5.3L2 22l4.99-1.63a9.9 9.9 0 0 0 5.05 1.38h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.77 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.44-.72-2.9-1.15-4.71-4.15-4.85-4.34-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.56-.35.75-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 2 .87 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.28.75 1.23 1.6 2 1.1.98 2.03 1.28 2.31 1.42.28.14.44.12.6-.07.17-.19.7-.82.88-1.1.19-.28.38-.23.64-.14.26.1 1.66.78 1.95.93.28.14.47.21.54.33.07.12.07.7-.17 1.38Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:miftahulkhair2677@gmail.com"
+                  aria-label="Kirim email"
+                  title="Email"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="2.5"
+                      y="4.5"
+                      width="19"
+                      height="15"
+                      rx="3"
+                    />
+                    <path d="m3.5 7 8.5 6 8.5-6" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://youtube.com/@MiftahulKhair-l1x"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  title="YouTube"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <!--
+              Tambahkan tautan GitHub / LinkedIn di sini setelah akunnya tersedia:
+              <li><a href="https://github.com/USERNAME" target="_blank" rel="noopener noreferrer" aria-label="GitHub">…</a></li>
+            --></ul>
+          </div>
+
+          <div
+            class="hero-photo"
+            data-reveal
+            style="--d: 200ms"
+          >
+            <div
+              class="lanyard"
+              id="lanyard"
+            >
+              <span
+                class="lan-pin"
+                aria-hidden="true"
+              ></span>
+              <div
+                class="lan-group"
+                id="lanGroup"
+              >
+                <span
+                  class="lan-strap"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="lan-clip"
+                  aria-hidden="true"
+                ></span>
+                <div
+                  class="id-card"
+                  id="idCard"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Kartu identitas Muhammad Miftahul Khair. Tarik kartunya untuk mengayun, atau tekan Enter."
+                >
+                  <span
+                    class="id-slot"
+                    aria-hidden="true"
+                  ></span>
+                  <div class="id-photo">
+                    <img
+                      src="assets/images/profile.jpg"
+                      alt="Foto Muhammad Miftahul Khair"
+                      width="480"
+                      height="600"
+                      fetchpriority="high"
+                      decoding="async"
+                      draggable="false"
+                    />
+                    <span
+                      class="id-shine"
+                      aria-hidden="true"
+                    ></span>
+                  </div>
+                  <div class="id-body">
+                    <p class="id-kicker">
+                      <span
+                        class="id-dot"
+                        aria-hidden="true"
+                      ></span
+                      >Portfolio Card
+                    </p>
+                    <p class="id-name">Muhammad<br />Miftahul Khair</p>
+                    <p class="id-role">S1 Ilmu Komputer &middot; Web Developer</p>
+                    <div class="id-meta">
+                      <span>Tangerang, Banten</span>
+                      <span>2026</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="photo-hint">
+              <svg
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4" />
+              </svg>
+              Tarik kartunya &mdash; bisa diayun
+            </p>
+          </div>
+        </div>
+
         <a
-          href="https://youtube.com/@MiftahulKhair-l1x"
-          target="_blank"
-          class="yt"
+          class="scroll-cue"
+          href="#tentang"
+          aria-label="Gulir ke bagian tentang"
         >
-          <i class="fab fa-youtube"></i> YouTube
+          <span class="mouse"></span>
+          <span class="scroll-cue-text">scroll</span>
         </a>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section
+        id="tentang"
+        class="section"
+      >
+        <div class="container">
+          <div
+            class="section-head"
+            data-reveal
+          >
+            <span class="eyebrow">01 — Tentang</span>
+            <h2 class="section-title">Kenalan dulu, <span class="gradient-text">yuk.</span></h2>
+            <p class="section-sub">Sedikit cerita tentang siapa saya, dari mana saya belajar, dan apa yang sedang saya kejar.</p>
+          </div>
+
+          <div class="about-grid">
+            <div
+              class="about-copy"
+              data-reveal
+            >
+              <p>
+                Halo! Saya <strong>Muhammad Miftahul Khair</strong>, seorang Web Developer asal Tangerang, Banten. Saya sedang menempuh studi <strong>S1 Ilmu Komputer</strong> di <strong>Universitas Yatsi Madani</strong> dan aktif membangun
+                aplikasi web — mulai dari website katalog untuk UMKM sampai sistem informasi berbasis framework.
+              </p>
+              <p>
+                Ketertarikan saya pada teknologi dimulai dari rasa penasaran: bagaimana sebuah halaman bisa tampil rapi di layar dan bekerja sesuai perintah. Dari situ saya belajar HTML, CSS, lalu JavaScript, dan berlanjut ke sisi server
+                dengan PHP, Laravel, dan CodeIgniter 4. Bagi saya, menulis kode adalah cara mengubah ide sederhana menjadi sesuatu yang benar-benar bisa dipakai orang lain.
+              </p>
+              <p>
+                Saya menikmati proses merancang antarmuka yang bersih, alur yang mudah dipahami, dan performa yang ringan — karena website yang baik bukan hanya terlihat bagus, tetapi juga membantu pemilik usaha menjual produknya dengan
+                lebih percaya diri.
+              </p>
+              <p>Tujuan karier saya adalah tumbuh menjadi Web Developer yang andal: menguasai ekosistem PHP modern, terbiasa bekerja dalam tim, dan mampu membangun produk digital yang berdampak nyata bagi UMKM dan masyarakat.</p>
+
+              <div class="about-tags">
+                <span>Problem Solving</span>
+                <span>Detail Oriented</span>
+                <span>Fast Learner</span>
+                <span>Team Work</span>
+              </div>
+            </div>
+
+            <div
+              class="about-facts"
+              data-reveal
+              style="--d: 120ms"
+            >
+              <div class="fact">
+                <span
+                  class="fact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+                    <circle
+                      cx="12"
+                      cy="10"
+                      r="2.6"
+                    />
+                  </svg>
+                </span>
+                <div><span class="fact-label">Domisili</span><span class="fact-value">Tangerang, Banten</span></div>
+              </div>
+              <div class="fact">
+                <span
+                  class="fact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 9.5 12 4l9 5.5M5 11v8h14v-8" />
+                    <path d="M9.5 19v-4h5v4" />
+                  </svg>
+                </span>
+                <div><span class="fact-label">Pendidikan</span><span class="fact-value">S1 Ilmu Komputer</span></div>
+              </div>
+              <div class="fact">
+                <span
+                  class="fact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m9 8-4 4 4 4M15 8l4 4-4 4" />
+                  </svg>
+                </span>
+                <div><span class="fact-label">Fokus</span><span class="fact-value">Web Development</span></div>
+              </div>
+              <div class="fact">
+                <span
+                  class="fact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="9"
+                    />
+                    <path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18" />
+                  </svg>
+                </span>
+                <div><span class="fact-label">Bahasa</span><span class="fact-value">Indonesia</span></div>
+              </div>
+              <div class="fact">
+                <span
+                  class="fact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 19V5m0 14h16" />
+                    <path d="m7 15 4-5 3 3 4-6" />
+                  </svg>
+                </span>
+                <div><span class="fact-label">Status</span><span class="fact-value">Terbuka untuk proyek</span></div>
+              </div>
+              <a
+                class="fact fact-link"
+                href="#kontak"
+              >
+                <span
+                  class="fact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 5h16v14H4z" />
+                    <path d="m4 7 8 6 8-6" />
+                  </svg>
+                </span>
+                <div><span class="fact-label">Email</span><span class="fact-value">miftahulkhair2677@gmail.com</span></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATION ============ -->
+      <section
+        id="pendidikan"
+        class="section section-alt"
+      >
+        <div class="container">
+          <div
+            class="section-head"
+            data-reveal
+          >
+            <span class="eyebrow">02 — Pendidikan</span>
+            <h2 class="section-title">Jejak <span class="gradient-text">belajar.</span></h2>
+            <p class="section-sub">Perjalanan pendidikan dari bangku sekolah dasar sampai perguruan tinggi.</p>
+          </div>
+
+          <!-- Tahun pendidikan bisa diedit langsung di halaman ini (klik teks tahunnya). -->
+          <ol class="timeline">
+            <li
+              class="tl-item"
+              data-reveal
+            >
+              <span
+                class="tl-dot"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3 2.5 8 12 13l9.5-5L12 3Z" />
+                  <path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" />
+                </svg>
+              </span>
+              <div class="tl-card">
+                <div class="tl-top">
+                  <h3>SD/MI Al Husna</h3>
+                  <span
+                    class="tl-year"
+                    contenteditable="true"
+                    spellcheck="false"
+                    title="Klik untuk mengisi tahun"
+                    >Tahun menyusul</span
+                  >
+                </div>
+                <p class="tl-level">Pendidikan Dasar</p>
+                <p>Awal perjalanan belajar dan tempat membangun karakter: disiplin, rasa ingin tahu, dan kebiasaan membaca.</p>
+              </div>
+            </li>
+
+            <li
+              class="tl-item"
+              data-reveal
+              style="--d: 80ms"
+            >
+              <span
+                class="tl-dot"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 9.5 12 4l9 5.5M5 11v8h14v-8" />
+                  <path d="M9.5 19v-4h5v4" />
+                </svg>
+              </span>
+              <div class="tl-card">
+                <div class="tl-top">
+                  <h3>SMP Negeri 15 Kota Tangerang</h3>
+                  <span
+                    class="tl-year"
+                    contenteditable="true"
+                    spellcheck="false"
+                    title="Klik untuk mengisi tahun"
+                    >Tahun menyusul</span
+                  >
+                </div>
+                <p class="tl-level">Pendidikan Menengah Pertama</p>
+                <p>Mengembangkan kemampuan akademik sekaligus pengalaman organisasi, kerja kelompok, dan tanggung jawab.</p>
+              </div>
+            </li>
+
+            <li
+              class="tl-item"
+              data-reveal
+              style="--d: 160ms"
+            >
+              <span
+                class="tl-dot"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 5h16v11H4z" />
+                  <path d="M2 19h20" />
+                </svg>
+              </span>
+              <div class="tl-card">
+                <div class="tl-top">
+                  <h3>SMK Baidhaul Ahkam</h3>
+                  <span
+                    class="tl-year"
+                    contenteditable="true"
+                    spellcheck="false"
+                    title="Klik untuk mengisi tahun"
+                    >Tahun menyusul</span
+                  >
+                </div>
+                <p class="tl-level">Pendidikan Kejuruan</p>
+                <p>Mulai mengenal dunia teknologi dan komputer, serta melatih keterampilan praktis yang aplikatif.</p>
+              </div>
+            </li>
+
+            <li
+              class="tl-item"
+              data-reveal
+              style="--d: 240ms"
+            >
+              <span
+                class="tl-dot tl-dot-accent"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3 2.5 8 12 13l9.5-5L12 3Z" />
+                  <path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" />
+                </svg>
+              </span>
+              <div class="tl-card tl-card-now">
+                <div class="tl-top">
+                  <h3>Universitas Yatsi Madani</h3>
+                  <span
+                    class="tl-year"
+                    contenteditable="true"
+                    spellcheck="false"
+                    title="Klik untuk mengisi tahun"
+                    >Tahun menyusul</span
+                  >
+                </div>
+                <p class="tl-level">S1 Ilmu Komputer <span class="now-badge">Sedang ditempuh</span></p>
+                <p>Mengembangkan kemampuan akademik, teknologi informasi, pemrograman, dan pengembangan sistem secara menyeluruh.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section
+        id="keahlian"
+        class="section"
+      >
+        <div class="container">
+          <div
+            class="section-head"
+            data-reveal
+          >
+            <span class="eyebrow">03 — Keahlian</span>
+            <h2 class="section-title">Yang saya <span class="gradient-text">kuasai.</span></h2>
+            <p class="section-sub">Kombinasi kemampuan frontend, backend, dan desain antarmuka. Persentase di bawah adalah data contoh yang bisa disesuaikan.</p>
+          </div>
+
+          <div class="skills-grid">
+            <article
+              class="skill-card"
+              data-reveal
+            >
+              <header class="skill-head">
+                <span
+                  class="skill-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 4h16v12H4z" />
+                    <path d="M8 20h8M12 16v4" />
+                  </svg>
+                </span>
+                <h3>Frontend Development</h3>
+              </header>
+
+              <div
+                class="skill"
+                data-value="92"
+              >
+                <div class="skill-row"><span>HTML</span><span class="skill-pct">92%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="88"
+              >
+                <div class="skill-row"><span>CSS</span><span class="skill-pct">88%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="80"
+              >
+                <div class="skill-row"><span>JavaScript</span><span class="skill-pct">80%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="85"
+              >
+                <div class="skill-row"><span>Bootstrap</span><span class="skill-pct">85%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+            </article>
+
+            <article
+              class="skill-card"
+              data-reveal
+              style="--d: 100ms"
+            >
+              <header class="skill-head">
+                <span
+                  class="skill-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <ellipse
+                      cx="12"
+                      cy="5.5"
+                      rx="8"
+                      ry="3"
+                    />
+                    <path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+                    <path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+                  </svg>
+                </span>
+                <h3>Backend Development</h3>
+              </header>
+
+              <div
+                class="skill"
+                data-value="85"
+              >
+                <div class="skill-row"><span>PHP</span><span class="skill-pct">85%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="82"
+              >
+                <div class="skill-row"><span>Laravel</span><span class="skill-pct">82%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="85"
+              >
+                <div class="skill-row"><span>CodeIgniter 4</span><span class="skill-pct">85%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="80"
+              >
+                <div class="skill-row"><span>MySQL</span><span class="skill-pct">80%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+            </article>
+
+            <article
+              class="skill-card"
+              data-reveal
+              style="--d: 200ms"
+            >
+              <header class="skill-head">
+                <span
+                  class="skill-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z" />
+                  </svg>
+                </span>
+                <h3>Tools &amp; Desain</h3>
+              </header>
+
+              <div
+                class="skill"
+                data-value="75"
+              >
+                <div class="skill-row"><span>Git &amp; GitHub</span><span class="skill-pct">75%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="78"
+              >
+                <div class="skill-row"><span>UI/UX Design</span><span class="skill-pct">78%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="88"
+              >
+                <div class="skill-row"><span>Website Katalog &amp; UMKM</span><span class="skill-pct">88%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+              <div
+                class="skill"
+                data-value="84"
+              >
+                <div class="skill-row"><span>Pembuatan Aplikasi Web</span><span class="skill-pct">84%</span></div>
+                <div class="bar"><span class="bar-fill"></span></div>
+              </div>
+            </article>
+          </div>
+
+          <div
+            class="tag-cloud"
+            data-reveal
+          >
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span> <span>PHP</span><span>Laravel</span><span>CodeIgniter 4</span><span>MySQL</span> <span>Git</span><span>GitHub</span><span>UI/UX</span
+            ><span>Website Katalog</span><span>UMKM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section
+        id="proyek"
+        class="section section-alt"
+      >
+        <div class="container">
+          <div
+            class="section-head"
+            data-reveal
+          >
+            <span class="eyebrow">04 — Proyek</span>
+            <h2 class="section-title">Karya &amp; <span class="gradient-text">eksperimen.</span></h2>
+            <p class="section-sub">
+              Empat proyek sudah online dan bisa dibuka langsung: katalog UMKM, website produk sepatu KHAIRSZ, aplikasi cafe &amp; stok, dan sistem informasi sekolah. Satu kartu lainnya masih berupa konsep yang menggambarkan cara saya
+              bekerja.
+            </p>
+          </div>
+
+          <div class="projects">
+            <article
+              class="project"
+              data-reveal
+            >
+              <div
+                class="project-thumb thumb-1"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="34"
+                  height="34"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 9h18l-2-4H5L3 9Z" />
+                  <path d="M4 9v10h16V9" />
+                  <path d="M9 13h6" />
+                </svg>
+                <span class="thumb-badge is-live">Live</span>
+              </div>
+              <div class="project-body">
+                <h3>Katalog UMKM KREATIF.ID</h3>
+                <p>Toko online katalog produk UMKM: pencarian dan detail produk, keranjang belanja, checkout, sampai pilihan pembayaran transfer bank, QRIS, dan e-wallet.</p>
+                <ul class="chips">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    class="btn btn-sm btn-primary"
+                    href="https://koir98.github.io/toko-online-kita/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Buka Katalog
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project"
+              data-reveal
+              style="--d: 80ms"
+            >
+              <div
+                class="project-thumb thumb-5"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="34"
+                  height="34"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M2 16.5h20V19H2z" />
+                  <path d="M3 16.5V12l3.2-.9 2.8 1 2.2-3 3.1 3 3.2.9 2.5 1.8" />
+                  <path d="M8 13.2v2M13 13.4v2" />
+                </svg>
+                <span class="thumb-badge is-live">Live</span>
+              </div>
+              <div class="project-body">
+                <h3>Website Produk Sepatu KHAIRSZ</h3>
+                <p>Toko sepatu KHAIRSZ: halaman profil toko, katalog koleksi sepatu dari kasual sampai formal, serta info kontak dan lokasi yang terhubung ke peta.</p>
+                <ul class="chips">
+                  <li>Bootstrap</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    class="btn btn-sm btn-primary"
+                    href="https://koir98.github.io/koir/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Lihat Koleksi
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project"
+              data-reveal
+              style="--d: 160ms"
+            >
+              <div
+                class="project-thumb thumb-2"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="34"
+                  height="34"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 5h16v14H4z" />
+                  <path d="M4 9h16M9 9v10" />
+                </svg>
+                <span class="thumb-badge is-live">Live</span>
+              </div>
+              <div class="project-body">
+                <h3>Sistem Informasi Sekolah</h3>
+                <p>Website resmi SDN Kampung Bayur: profil sekolah, berita, PPDB, portal guru/admin, dan absensi QR real-time untuk orang tua.</p>
+                <ul class="chips">
+                  <li>Absensi QR</li>
+                  <li>Portal Admin</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    class="btn btn-sm btn-primary"
+                    href="https://sdnkampungbayur.page.gd/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Kunjungi Website
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project"
+              data-reveal
+              style="--d: 240ms"
+            >
+              <div
+                class="project-thumb thumb-3"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="34"
+                  height="34"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 4h14v16H5z" />
+                  <path d="M9 8h6M9 12h6M9 16h3" />
+                </svg>
+                <span class="thumb-badge is-live">Live</span>
+              </div>
+              <div class="project-body">
+                <h3>Aplikasi web cafe &amp; Stok</h3>
+                <p>Pencatatan transaksi, cetak struk, dan pemantauan stok barang untuk Cafe — lengkap dengan ringkasan penjualan harian.</p>
+                <ul class="chips">
+                  <li>Google Apps Script</li>
+                  <li>HTML</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    class="btn btn-sm btn-primary"
+                    href="https://script.google.com/macros/s/AKfycby4misbn6v_0uZOi9dsN-A5anborjcPXwGvnaTRgOqFluQWMeqq-CZQYD0uWrOzb6CuqQ/exec"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Buka Aplikasi
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project"
+              data-reveal
+              style="--d: 320ms"
+            >
+              <div
+                class="project-thumb thumb-4"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="34"
+                  height="34"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18v12H3z" />
+                  <path d="m3 8 9 6 9-6" />
+                </svg>
+                <span class="thumb-badge">Konsep</span>
+              </div>
+              <div class="project-body">
+                <h3>Landing Page Produk</h3>
+                <p>Halaman promosi satu produk dengan animasi ringan, galeri gambar, dan tombol pemesanan — dioptimalkan untuk ponsel.</p>
+                <ul class="chips">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!--
+          Kartu Landing Page Produk masih konsep. Tambahkan .project-links dengan
+          tautan asli setelah demo atau repository-nya benar-benar tersedia.
+        --></div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section
+        id="pengalaman"
+        class="section"
+      >
+        <div class="container">
+          <div
+            class="section-head"
+            data-reveal
+          >
+            <span class="eyebrow">05 — Pengalaman</span>
+            <h2 class="section-title">Pengalaman &amp; <span class="gradient-text">sertifikat.</span></h2>
+            <p class="section-sub">Bagian ini disiapkan untuk pengalaman kerja, pelatihan, sertifikat, dan pencapaian yang akan ditambahkan.</p>
+          </div>
+
+          <div
+            class="empty-state"
+            data-reveal
+          >
+            <span
+              class="empty-ico"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="30"
+                height="30"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect
+                  x="3"
+                  y="7"
+                  width="18"
+                  height="13"
+                  rx="2"
+                />
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" />
+              </svg>
+            </span>
+            <h3>Belum ada data yang bisa ditampilkan</h3>
+            <p>Saya tidak menampilkan pengalaman kerja atau sertifikat yang belum benar-benar ada. Bagian ini akan diisi setelah pelatihan atau sertifikasi selesai.</p>
+            <a
+              class="btn btn-ghost btn-sm"
+              href="#kontak"
+              >Tertarik berkolaborasi?</a
+            >
+          </div>
+
+          <!--
+          Template menambahkan pengalaman (tempel setelah .empty-state jika sudah ada data
+          nyata, lalu hapus .empty-state):
+          <ol class="exp-list">
+            <li class="exp-item">
+              <span class="exp-dot"></span>
+              <div class="exp-card">
+                <span class="exp-year">2026</span>
+                <h3>Nama Pengalaman / Sertifikat</h3>
+                <p class="exp-role">Penyelenggara</p>
+                <p>Deskripsi singkat.</p>
+              </div>
+            </li>
+          </ol>
+        --></div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section
+        id="kontak"
+        class="section section-alt"
+      >
+        <div class="container">
+          <div
+            class="section-head"
+            data-reveal
+          >
+            <span class="eyebrow">06 — Kontak</span>
+            <h2 class="section-title">Mari <span class="gradient-text">terhubung.</span></h2>
+            <p class="section-sub">Punya ide website, kebutuhan katalog UMKM, atau ingin berdiskusi soal Laravel dan CodeIgniter 4? Kirim pesan.</p>
+          </div>
+
+          <div class="contact-grid">
+            <div
+              class="contact-info"
+              data-reveal
+            >
+              <a
+                class="contact-item"
+                href="mailto:miftahulkhair2677@gmail.com"
+              >
+                <span
+                  class="contact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      x="2.5"
+                      y="4.5"
+                      width="19"
+                      height="15"
+                      rx="3"
+                    />
+                    <path d="m3.5 7 8.5 6 8.5-6" />
+                  </svg>
+                </span>
+                <span class="contact-text"><span class="contact-label">Email</span><span class="contact-value">miftahulkhair2677@gmail.com</span></span>
+              </a>
+
+              <a
+                class="contact-item"
+                href="https://wa.me/628568766753"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span
+                  class="contact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.49 5.3L2 22l4.99-1.63a9.9 9.9 0 0 0 5.05 1.38h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.77 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.44-.72-2.9-1.15-4.71-4.15-4.85-4.34-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.56-.35.75-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 2 .87 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.28.75 1.23 1.6 2 1.1.98 2.03 1.28 2.31 1.42.28.14.44.12.6-.07.17-.19.7-.82.88-1.1.19-.28.38-.23.64-.14.26.1 1.66.78 1.95.93.28.14.47.21.54.33.07.12.07.7-.17 1.38Z"
+                    />
+                  </svg>
+                </span>
+                <span class="contact-text"><span class="contact-label">WhatsApp</span><span class="contact-value">0856 8766 753</span></span>
+              </a>
+
+              <a
+                class="contact-item"
+                href="https://instagram.com/zherof26"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span
+                  class="contact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  >
+                    <rect
+                      x="3"
+                      y="3"
+                      width="18"
+                      height="18"
+                      rx="5"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="4"
+                    />
+                    <circle
+                      cx="17.2"
+                      cy="6.8"
+                      r="1"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                </span>
+                <span class="contact-text"><span class="contact-label">Instagram</span><span class="contact-value">@zherof26</span></span>
+              </a>
+
+              <a
+                class="contact-item"
+                href="https://youtube.com/@MiftahulKhair-l1x"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span
+                  class="contact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"
+                    />
+                  </svg>
+                </span>
+                <span class="contact-text"><span class="contact-label">YouTube</span><span class="contact-value">@MiftahulKhair-l1x</span></span>
+              </a>
+
+              <div class="contact-item contact-static">
+                <span
+                  class="contact-ico"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+                    <circle
+                      cx="12"
+                      cy="10"
+                      r="2.6"
+                    />
+                  </svg>
+                </span>
+                <span class="contact-text"><span class="contact-label">Lokasi</span><span class="contact-value">Tangerang, Banten</span></span>
+              </div>
+            </div>
+
+            <form
+              class="contact-form"
+              id="contactForm"
+              novalidate
+              data-reveal
+              style="--d: 120ms"
+            >
+              <div class="field">
+                <label for="nama">Nama</label>
+                <input
+                  type="text"
+                  id="nama"
+                  name="nama"
+                  placeholder="Nama lengkap Anda"
+                  autocomplete="name"
+                  required
+                />
+                <small
+                  class="error"
+                  data-error-for="nama"
+                ></small>
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="nama@email.com"
+                  autocomplete="email"
+                  required
+                />
+                <small
+                  class="error"
+                  data-error-for="email"
+                ></small>
+              </div>
+
+              <div class="field">
+                <label for="subjek">Subjek</label>
+                <input
+                  type="text"
+                  id="subjek"
+                  name="subjek"
+                  placeholder="Contoh: Pembuatan website katalog UMKM"
+                  required
+                />
+                <small
+                  class="error"
+                  data-error-for="subjek"
+                ></small>
+              </div>
+
+              <div class="field">
+                <label for="pesan">Pesan</label>
+                <textarea
+                  id="pesan"
+                  name="pesan"
+                  rows="5"
+                  placeholder="Ceritakan kebutuhan atau ide Anda…"
+                  required
+                ></textarea>
+                <small
+                  class="error"
+                  data-error-for="pesan"
+                ></small>
+              </div>
+
+              <button
+                class="btn btn-primary btn-block"
+                type="submit"
+              >
+                Kirim Pesan
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m3 3 18 9-18 9 4-9-4-9Z" />
+                </svg>
+              </button>
+
+              <p
+                class="form-status"
+                id="formStatus"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <p class="form-note">Formulir akan membuka aplikasi email Anda dengan pesan yang sudah terisi.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a
+            href="#beranda"
+            class="brand"
+          >
+            <span class="brand-mark">MK</span>
+            <span class="brand-text">Muhammad Miftahul Khair</span>
+          </a>
+          <p>Web Developer — Tangerang, Banten.</p>
+        </div>
+
+        <nav
+          class="footer-nav"
+          aria-label="Navigasi footer"
+        >
+          <a href="#tentang">Tentang</a>
+          <a href="#pendidikan">Pendidikan</a>
+          <a href="#keahlian">Keahlian</a>
+          <a href="#proyek">Proyek</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+
+        <div
+          class="footer-social"
+          aria-label="Media sosial footer"
+        >
+          <a
+            href="https://instagram.com/zherof26"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            >IG</a
+          >
+          <a
+            href="https://wa.me/628568766753"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            >WA</a
+          >
+          <a
+            href="mailto:miftahulkhair2677@gmail.com"
+            aria-label="Email"
+            >@</a
+          >
+          <a
+            href="https://youtube.com/@MiftahulKhair-l1x"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            >YT</a
+          >
+        </div>
       </div>
-    </div>
 
-    <footer>
-      <p>© 2026 Muhammad Miftahul Khair</p>
+      <div class="container footer-bottom">
+        <p>© <span id="year">2026</span> Muhammad Miftahul Khair. Seluruh hak cipta dilindungi.</p>
+        <p class="footer-note">Dibangun dengan HTML, CSS &amp; JavaScript.</p>
+      </div>
     </footer>
+
+    <button
+      class="to-top"
+      id="toTop"
+      type="button"
+      aria-label="Kembali ke atas"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </svg>
+    </button>
+
+    <script src="js/script.js"></script>
   </body>
 </html>
