@@ -239,12 +239,7 @@
 
   /* ---------- 9. Typing effect ---------- */
   var typedEl = document.getElementById("typed");
-  var roles = [
-    "Web Developer",
-    "Mahasiswa Ilmu Komputer",
-    "Pengembang Website & Aplikasi",
-    "Pengembang Laravel & CodeIgniter"
-  ];
+  var roles = ["seorang developer"];
 
   if (typedEl) {
     if (reduceMotion) {
