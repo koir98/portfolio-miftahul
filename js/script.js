@@ -241,9 +241,9 @@
   var typedEl = document.getElementById("typed");
   var roles = [
     "Web Developer",
-    "Laravel Developer",
-    "CodeIgniter 4 Developer",
-    "Pembuat Website Katalog & UMKM"
+    "Mahasiswa Ilmu Komputer",
+    "Pengembang Website & Aplikasi",
+    "Pengembang Laravel & CodeIgniter"
   ];
 
   if (typedEl) {
